@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyGUIDE - Learn Better</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172554}
+header{background:#263b80;color:white;padding:25px 18px}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0;color:#dbeafe}
+nav{display:flex;gap:10px;padding:14px;overflow:auto;background:white}
+nav button{border:0;background:#e8edff;padding:11px 16px;border-radius:20px;color:#263b80;font-weight:bold}
+main{padding:18px;max-width:850px;margin:auto}
+.hero{background:linear-gradient(120deg,#263b80,#5679dc);color:white;padding:25px;border-radius:18px;margin-bottom:20px}
+.hero h2{font-size:27px}
+input{width:100%;padding:14px;border:1px solid #ccd3e5;border-radius:10px;font-size:16px;margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.subject{background:white;padding:20px 12px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #17255412;cursor:pointer;border:1px solid #e8eaf2}
+.subject span{font-size:30px}
+.subject h3{margin:10px 0 0;font-size:16px}
+.section{margin-top:25px}
+.section h2{font-size:21px}
+button{cursor:pointer}
+.action{background:#263b80;color:white;border:0;padding:12px 18px;border-radius:9px;margin:5px}
+#content{background:white;padding:20px;border-radius:15px;margin-top:20px;line-height:1.7}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 StudyGUIDE</h1>
+<p>Your learning journey starts here!</p>
+</header>
+<nav>
+<button onclick="home()">Home</button>
+<button onclick="showAbout()">About</button>
+<button onclick="showSubjects()">Subjects</button>
+</nav>
+<main>
+<div class="hero">
+<h2>Learn. Practice. Succeed.</h2>
+<p>One destination for all your school learning needs.</p>
+</div>
+<h2>🔍 Find your subject</h2>
+<input id="search" placeholder="Search subjects..." oninput="filterSubjects()">
+<div class="grid" id="subjects"></div>
+<div id="content">
+<h2>Welcome to StudyGUIDE!</h2>
+<p>Choose a subject above to start learning.</p>
+</div>
+</main>
+<footer>© 2026 StudyGUIDE | Learn Something New Every Day</footer>
+<script>
+const subjects=[
+["💻","Computer Applications"],
+["➗","Mathematics"],
+["⚡","Physics"],
+["🧪","Chemistry"],
+["🧬","Biology"],
+["📖","English"],
+["🏛️","History & Civics"],
+["🌍","Geography"]
+];
+function showSubjects(){
+document.getElementById("content").innerHTML="<h2>All Subjects</h2><p>Select any subject to explore.</p>";
+}
+function home(){
+document.getElementById("content").innerHTML="<h2>Welcome to StudyGUIDE!</h2><p>Choose a subject above to start learning.</p>";
+}
+function showAbout(){
+document.getElementById("content").innerHTML="<h2>About StudyGUIDE</h2><p>StudyGUIDE is a free educational platform designed to help school students learn, revise and practice.</p>";
+}
+function openSubject(name){
+document.getElementById("content").innerHTML="<h2>"+name+"</h2><p>Welcome to the "+name+" learning section.</p><h3>Coming soon:</h3><ul><li>Chapter-wise notes</li><li>Important questions</li><li>Practice quizzes</li><li>Sample tests</li></ul>";
+document.getElementById("content").scrollIntoView({behavior:"smooth"});
+}
+function render(list){
+document.getElementById("subjects").innerHTML=list.map(s=>'<div class="subject" onclick="openSubject(\''+s[1]+'\')"><span>'+s[0]+'</span><h3>'+s[1]+'</h3></div>').join("");
+}
+function filterSubjects(){
+let q=document.getElementById("search").value.toLowerCase();
+render(subjects.filter(s=>s[1].toLowerCase().includes(q)));
+}
+render(subjects);
+</script>
+</body>
+</html>
